@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TetherDrop Support</title>
-  <meta name="description" content="Support, setup guide, and privacy policy for TetherDrop.">
+  <meta name="description" content="Support, setup guide, release notes, and privacy policy for TetherDrop.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,71 +14,799 @@
         <img class="app-icon" src="AppIcon.png" alt="TetherDrop app icon">
         <p class="eyebrow">TetherDrop Support</p>
         <h1>TetherDrop</h1>
-        <p class="lead">USB / Wi-Fi / FTPでカメラからJPEGを受信し、iPhone・iPadで確認と共有を行うテザー撮影アプリです。</p>
+        <p class="lead">カメラで撮った写真を、USB・Wi-Fi・FTPでiPhone / iPadにすぐ受信し、その場で確認・セレクト・共有できるテザー撮影アプリです。</p>
+        <p class="lead-links"><a href="https://apps.apple.com/jp/app/tetherdrop/id6788720660">App Storeで見る</a></p>
       </div>
       <nav aria-label="Primary">
-        <a href="#support">Support</a>
-        <a href="#setup">Setup</a>
+        <a href="#news">お知らせ</a>
+        <a href="#support">サポート</a>
+        <a href="#features">主な機能</a>
+        <a href="#setup">接続ガイド</a>
+        <a href="#release">リリースノート</a>
         <a href="#community">Community</a>
         <a href="#privacy">Privacy</a>
         <a href="#terms">Terms</a>
-        <a href="#release">Release</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <section id="news" class="band">
+      <div class="wrap readable">
+        <h2>お知らせ</h2>
+        <div class="notice">
+          <p class="small">2026年12月9日</p>
+          <h3>Canonのカメラ本体のWi-Fiでつながらない問題について</h3>
+          <p>バージョン3.2.5以前では、Canonのカメラを「カメラ本体のWi-Fi」（EOS Utility接続のカメラアクセスポイントモード、スマートフォン接続）でつなごうとすると、カメラの画面に確認が表示されず、つながりません。</p>
+          <p>原因はアプリ側にあり、次のアップデート（3.2.6）で修正します。それまでは、Wi-Fiルーター経由の「EOS Utilityと接続」か、USBでお使いください。手順は<a href="#guide-canon">接続ガイドのCanon</a>にあります。</p>
+        </div>
+      </div>
+    </section>
+
     <section id="support" class="band">
       <div class="wrap two-column">
         <div>
           <h2>サポート</h2>
           <p>個別のお問い合わせ：<a href="mailto:support@tetherdrop.app">support@tetherdrop.app</a></p>
           <p class="small">紹介のメール認証・特典受取に関するご相談もこちらへお寄せください。認証コードや未使用の特典コードを公開投稿に記載しないでください。</p>
-          <p>TetherDropで接続できない、写真が受信されない、対応機種の挙動を共有したい場合は、以下の情報を添えてお問い合わせください。</p>
+          <p>接続できない、写真が受信されない、といった時は、まず<a href="#guide-troubleshooting">接続ガイドの「うまくいかない時」</a>をご確認ください。解決しない時は、右の情報を添えてお問い合わせください。</p>
         </div>
         <div class="panel">
           <h3>送ってほしい情報</h3>
           <ul>
             <li>カメラ機種名とファームウェアバージョン</li>
             <li>iPhone / iPadの機種とiOS / iPadOSバージョン</li>
-            <li>接続方法: USB、Wi-Fi、FTP</li>
+            <li>接続方法: USB、Wi-Fi（ルーター経由・カメラに直接）、FTP</li>
             <li>保存形式: JPEG、RAW+JPEG、RAW</li>
-            <li>アプリ内の診断ログに表示されたエラー文</li>
+            <li>接続ログ: アプリの「設定」>「サポート」>「接続ログを共有」で書き出したファイル（写真やパスワードは含まれません）</li>
           </ul>
           <p class="small">ユーザー同士の情報交換やカメラ別の接続報告は <a href="https://github.com/takumishinoda0625-beep/TetherDrop-Support/discussions">GitHub Discussions</a> をご利用ください。</p>
         </div>
       </div>
     </section>
 
-    <section id="setup" class="band muted">
+    <section id="features" class="band muted">
       <div class="wrap">
-        <h2>接続ガイド</h2>
+        <h2>主な機能</h2>
         <div class="grid">
           <article>
-            <h3>Sony α</h3>
-            <p>カメラのPCリモートを有効にし、iPhone / iPadをカメラSSIDへ接続します。Sony直接Wi-Fiでは自動接続を試みます。アクセス認証が必要な機種では、カメラ画面のユーザー名、パスワード、フィンガープリントを確認してください。</p>
+            <h3>受信</h3>
+            <p>USB、Wi-Fi（ルーター経由・カメラに直接）、FTPでJPEGを受信します。Wi-Fi（ルーター経由）は5台まで同時につなげます。RAW+JPEGで撮ると、JPEGだけを受信します。</p>
           </article>
           <article>
-            <h3>Canon EOS</h3>
-            <p>USBではカメラのネットワーク機能をオフにし、対応機種では「USB接続アプリの選択」を「画像取り込み/リモート制御」にします。Wi-Fiでは、R1、R3、EOS R5 Mark II系は「スマートフォンとの接続」から「Camera Connect / 別の方法で接続」へ進み、カメラ本体のWi-Fiを選択してからアプリ内のCanonスマートフォン接続を使います。R6系は「EOS Utilityでリモート操作」からiOSに接続します。</p>
+            <h3>確認</h3>
+            <p>1枚表示とグリッド、等倍までの拡大、レーティングとカラータグ、絞り込み。iPadでは最大4枚を並べて、ズームを同期して見比べられます。HDMIやAirPlayの外部モニターにも表示できます。</p>
           </article>
           <article>
-            <h3>Nikon Z</h3>
-            <p>Wi-Fiは「パソコンと接続」系のモードで検出します。USBはデータ転送対応ケーブルで接続すると自動検出されます。JPEG生成が重い設定では表示まで時間がかかる場合があります。</p>
+            <h3>セレクト</h3>
+            <p>スマートセレクトで、旗を付けた写真を複数のセッションから1つのスマートフォルダにまとめられます。</p>
           </article>
           <article>
-            <h3>Fujifilm GFX</h3>
-            <p>USBテザー撮影を使います。GFX系のWi-Fiテザー撮影には対応していません。RAW+JPEGでは機種ごとの挙動差が大きいため、安定運用ではJPEG設定を推奨します。</p>
+            <h3>Live Look</h3>
+            <p>受信したJPEGに、Look（.cube / .xmp など）や調整、レタッチ（肌の補正・顔を小さく）を自動で適用して表示します。元の写真はそのまま残ります。処理は端末内だけで行います。</p>
+          </article>
+          <article>
+            <h3>保存と共有</h3>
+            <p>AirDropや共有シート、写真アプリへの保存に対応しています。外部SSDなどのドライブを、新しいセッションの保存先に選べます。</p>
+          </article>
+          <article>
+            <h3>読み込み</h3>
+            <p>写真ライブラリ、カードリーダー、対応するNikon・Canonのカメラ内カードからJPEGを読み込めます。カメラで付けた★で絞り込めます。</p>
+          </article>
+        </div>
+        <p class="small after-grid">カメラとの接続とJPEGの自動受信には、サブスクリプションが必要です。写真ライブラリからの読み込み、表示、レーティングとカラータグ、共有は、サブスクリプションなしで使えます。</p>
+      </div>
+    </section>
+
+    <section id="setup" class="band">
+      <div class="wrap">
+        <h2>接続ガイド</h2>
+        <p class="section-lead">アプリ内の接続ガイドと同じ内容です。まず、つなぎ方を選んでください。</p>
+        <div class="grid">
+          <article>
+            <h3>USB</h3>
+            <p>いちばん安定します。まずはこれを試してください。</p>
+            <p>データ転送に対応したケーブルが必要です。</p>
+          </article>
+          <article>
+            <h3>Wi-Fi（ルーター経由）</h3>
+            <p>ケーブルなしで撮りたい時に向いています。複数台を同時につなげます（5台まで）。</p>
+            <p>カメラとiPhoneまたはiPadを、同じWi-Fiルーターにつなぎます。一度つなぐと、次回から同じWi-Fiでは自動で接続します。</p>
+          </article>
+          <article>
+            <h3>Wi-Fi（カメラに直接）</h3>
+            <p>ルーターが無い場所で、ケーブルなしで撮りたい時に向いています。</p>
+            <p>つなげるカメラは1台です。つないでいる間、iPhoneまたはiPadはWi-Fiでインターネットを使えません。</p>
           </article>
           <article>
             <h3>FTP転送</h3>
-            <p>カメラ側のFTP転送機能からTetherDropへ送信できます。アプリに表示されるIPアドレス、ポート、ユーザー名、パスワードをカメラ側へ入力し、パッシブモードを使ってください。</p>
+            <p>カメラのFTP転送機能を使いたい時に向いています。</p>
+            <p>カメラ側に、接続先の情報を入力する必要があります。</p>
           </article>
           <article>
-            <h3>USBで接続できない場合</h3>
-            <p>充電専用ケーブルや品質の低いケーブルでは通信が不安定になります。別のデータ転送対応ケーブル、別のメモリーカード、カメラの電源入れ直しを試してください。</p>
+            <h3>受信できる画像</h3>
+            <p>どの方法でも、受信するのはJPEGです。RAW+JPEGで撮ると、JPEGだけを受信します。</p>
+            <p>RAWだけの設定では受信できません。</p>
           </article>
         </div>
+        <h3 class="sub">メーカー別の手順</h3>
+        <details class="maker" id="guide-canon">
+          <summary><span>Canon</span><small>USB / Wi-Fi（ルーター経由・カメラに直接）</small></summary>
+          <div class="guide-section">
+            <h4>対応を確認した機種</h4>
+            <p>EOS R1、EOS R5 Mark II、EOS R5、EOS R6 Mark II、EOS R6</p>
+          </div>
+          <div class="guide-section">
+            <h4>USB</h4>
+            <ol>
+              <li>カメラのネットワーク (Wi-Fi) 機能をオフにします。有効のままではUSB通信ができません。</li>
+              <li>メニューに「USB接続アプリの選択」がある機種では「画像取り込み/リモート制御」を選びます。</li>
+              <li>データ転送に対応したUSB-Cケーブルで、iPhoneまたはiPadと直接つなぎます。ハブや充電専用のケーブルは使えません。</li>
+              <li>自動で接続されます。</li>
+            </ol>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>カメラの画面にパソコンのマークが出てから、つながるまで時間がかかることがあります。カメラがカード内の写真を確認している時間で、写真が多いほど長くなります（約1,500カットで1分ほど）。</li>
+              <li>撮影の前にカードをフォーマットしておくと、数秒でつながります。</li>
+              <li>つながらない時は、カメラの電源を入れ直してください。別のメモリーカードでも試してください。特定のカードが原因でつながらなかった例があります。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（ルーター経由）</h4>
+            <p class="menu">カメラのメニュー: <strong>EOS Utilityと接続</strong></p>
+            <p>バージョン3.2.6以降では、EOS R5 Mark II でも撮影した写真（RAWとJPEG）がカメラのメモリーカードに記録されます。TetherDropが受け取るのはJPEGです。</p>
+            <p>3.2.5以前では、EOS R5 Mark II / R1 をこの方法でつないでいる間、撮影した写真はカメラのメモリーカードに記録されません。</p>
+            <ol>
+              <li>カメラの「通信機能」&gt;「EOS Utilityと接続」を開き、「接続機器の追加」へ進みます。パソコンのEOS Utilityを起動する必要はありません。</li>
+              <li>使うWi-FiルーターのSSIDを選びます。IPv4は自動設定、IPv6は使わない設定にします。</li>
+              <li>iPhoneまたはiPadも、同じWi-Fiルーターにつなぎます。</li>
+              <li>カメラに「EOS Utilityを起動してください」と表示されたら、TetherDropに「カメラが見つかりました」と表示されます。「接続」を押します。表示されない時は、接続画面の「Canonを探す」を押します。</li>
+              <li>カメラの画面にTetherDropが見つかった確認が表示されたら、OKを押します。</li>
+            </ol>
+            <p class="list-label">次回から</p>
+            <ul>
+              <li>同じWi-Fiでカメラを接続待機にすると、TetherDropが自動で接続します。</li>
+            </ul>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>機種によっては、カメラのメニュー名が「EOS Utilityでリモート操作」になります。</li>
+              <li>カメラにErr11が表示された時は、カメラ側で「通信切」を押して接続を終了し、「EOS Utilityと接続」をやり直してください。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（カメラに直接）: EOS Utility接続（おすすめ）</h4>
+            <p class="menu">カメラのメニュー: <strong>EOS Utilityと接続</strong></p>
+            <p>バージョン3.2.6以降が必要です。3.2.5以前では、カメラ本体のWi-Fiではつながりません。</p>
+            <p>ルーターが無い場所で使う方法です。カメラが自分から名乗るので、TetherDropが自動で見つけます。撮影した写真（RAWとJPEG）はカメラのメモリーカードにも記録されます。</p>
+            <ol>
+              <li>カメラの「通信機能」&gt;「EOS Utilityと接続」を開き、「接続機器の追加」&gt;「新規設定」へ進みます。</li>
+              <li>ネットワークは「カメラアクセスポイントモード」&gt;「簡単接続」を選びます。</li>
+              <li>iPhoneまたはiPadの「設定」&gt;「Wi-Fi」で、カメラの画面に表示されたSSIDにつなぎます。</li>
+              <li>カメラに「EOS Utilityを起動してください」と表示されたら、TetherDropを開きます。「カメラが見つかりました」と表示されたら「接続」を押します。表示されない時は、接続画面の「Canonに接続（EOS Utility）」を押します。</li>
+              <li>カメラの画面にTetherDropが見つかった確認が表示されたら、OKを押します。</li>
+            </ol>
+            <p class="list-label">次回から</p>
+            <ul>
+              <li>カメラの「EOS Utilityと接続」で、登録した接続先を選びます。機器を登録し直す必要はありません。</li>
+              <li>iPhoneまたはiPadの「設定」&gt;「Wi-Fi」が、カメラのSSIDになっていることを確認します。カメラの電源を切ると、別のWi-Fiへ切り替わっていることがあります。</li>
+              <li>TetherDropが自動で接続します。つながらない時は、接続画面の「Canonに接続（EOS Utility）」を押します。</li>
+            </ul>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>機種によっては、カメラのメニュー名が「EOS Utilityでリモート操作」や「Wi-Fi/Bluetooth接続」になります。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（カメラに直接）: スマートフォン接続（R5 Mark II / R1）</h4>
+            <p class="menu">カメラのメニュー: <strong>スマートフォンと接続</strong></p>
+            <p>バージョン3.2.6以降が必要です。3.2.5以前では、カメラ本体のWi-Fiではつながりません。</p>
+            <p>もう一つの方法です。連写が多い撮影では、こちらの方が少し速く届きます。</p>
+            <ol>
+              <li>カメラで「スマートフォン（タブレット）と接続」&gt;「Camera Connect」&gt;「別の方法で接続」を選びます。</li>
+              <li>QRコードの画面は「次へ」で進みます。通信設定は「新規設定」&gt;「Wi-Fi」&gt;「カメラアクセスポイントモード」&gt;「簡単接続」を選びます。</li>
+              <li>iPhoneまたはiPadの「設定」&gt;「Wi-Fi」で、カメラの画面に表示されたSSIDにつなぎます。</li>
+              <li>カメラに「スマートフォンでCanonアプリを起動してください」と表示されたら、TetherDropを開きます。数秒で自動的に接続を始めます。始まらない時は、接続画面の「Canonに接続（スマートフォン）」を押します。</li>
+              <li>カメラの画面に接続の確認が表示されたら、OKを押します。</li>
+            </ol>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>この方法では、撮影した写真はカメラのメモリーカードにも記録されます。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="maker" id="guide-sony">
+          <summary><span>Sony</span><small>USB / Wi-Fi（ルーター経由・カメラに直接）</small></summary>
+          <div class="guide-section">
+            <h4>対応を確認した機種</h4>
+            <p>α1、α1 II、α7 V、α7S III</p>
+            <p>メニューの名前は α1 のものです。機種によって少し違うことがあります。</p>
+          </div>
+          <div class="guide-section">
+            <h4>保存の設定</h4>
+            <p class="list-label">おすすめの設定</p>
+            <ul>
+              <li>静止画の保存先は「PC+カメラ本体」を強くおすすめします。カメラ本体にも撮影データが残ります。</li>
+              <li>PCへ保存する画像は「JPEGのみ」を強くおすすめします。RAWはカメラに保存され、iPhoneまたはiPadにはJPEGだけが届きます。</li>
+            </ul>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>画質の設定は、JPEGのみでもRAW+JPEGでもかまいません。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>USB</h4>
+            <ol>
+              <li>カメラのUSB接続の設定で、リモート撮影 (PCリモート) を選びます。</li>
+              <li>データ転送に対応したUSB-Cケーブルで、iPhoneまたはiPadとつなぎます。自動で接続されます。</li>
+            </ol>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（ルーター経由）</h4>
+            <p class="menu">カメラのメニュー: <strong>PCリモート（Wi-Fiアクセスポイント）</strong></p>
+            <ol>
+              <li>カメラの「ネットワーク」&gt;「転送/リモート」&gt;「PCリモート機能」で、PCリモートをオンにします。</li>
+              <li>PCリモートの接続方式を「Wi-Fiアクセスポイント」にします。</li>
+              <li>「アクセスポイント設定」で、iPhoneまたはiPadと同じWi-FiルーターのSSIDにつなぎます。</li>
+              <li>TetherDropの接続画面で「Sonyを探す」を押します。</li>
+              <li>アクセス認証のある機種では、ユーザー名とパスワードの入力画面が開きます。カメラの画面に表示される認証情報を入力します。</li>
+            </ol>
+            <p class="list-label">次回から</p>
+            <ul>
+              <li>同じWi-Fiでは、TetherDropが自動でカメラを見つけて接続します。カメラの電源を後から入れても、数秒でつながります。</li>
+              <li>認証情報は保存されます。入力し直す必要はありません。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（カメラに直接）</h4>
+            <p class="menu">カメラのメニュー: <strong>PCリモート（Wi-Fi Direct）</strong></p>
+            <ol>
+              <li>カメラのPCリモートの接続方式を「Wi-Fi Direct」にします。</li>
+              <li>iPhoneまたはiPadの「設定」&gt;「Wi-Fi」で、カメラの画面に表示されたSSIDにつなぎます。</li>
+              <li>TetherDropへ戻ると、自動で接続します。接続されない時は、接続画面の「Sonyに接続」を押します。</li>
+            </ol>
+          </div>
+        </details>
+        <details class="maker" id="guide-nikon">
+          <summary><span>Nikon</span><small>USB / Wi-Fi（ルーター経由・カメラに直接）</small></summary>
+          <div class="guide-section">
+            <h4>対応を確認した機種</h4>
+            <p>Z9、Zf（USB・Wi-Fi ルーター経由・Wi-Fi カメラに直接）、Z8（USB・Wi-Fi カメラに直接）</p>
+            <p>Z6III、Z5II は、ユーザーからUSBとWi-Fi（カメラに直接）の動作報告をいただいています。</p>
+          </div>
+          <div class="guide-section">
+            <h4>USB</h4>
+            <ol>
+              <li>カメラに「USB」の設定がある機種では、「MTP/PTP」を選びます。</li>
+              <li>データ転送に対応したUSB-Cケーブルで、iPhoneまたはiPadとつなぎます。自動で接続されます。</li>
+            </ol>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>USBでつないでいる間も、カメラ本体で再生やメニュー操作ができます（Z9で確認）。機種によってはできないことがあります。その場合、写真はTetherDropで確認してください。ケーブルを抜くと、カメラの操作は戻ります。</li>
+              <li>「USB」の設定を「iPhone」にすると、TetherDropとはつながらず、カメラのWi-Fiも使えなくなります。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（ルーター経由）</h4>
+            <p class="menu">カメラのメニュー: <strong>スマートフォンと接続 &gt; Wi-Fi接続（ステーションモード）</strong></p>
+            <ol>
+              <li>iPhoneまたはiPadを、いつものWi-Fiルーターにつないでおきます。</li>
+              <li>カメラのメニューで「スマートフォンと接続」&gt;「Wi-Fi接続（ステーションモード）」を選び、接続設定を新しく作ります。iPhoneまたはiPadと同じWi-FiルーターのSSIDを選んでパスワードを入力し、IPアドレスは自動取得のままにします。メニューの場所は機種によって少し違います。</li>
+              <li>カメラが接続待機の画面（「SnapBridgeを起動してください」など）になったら、TetherDropの接続画面で「Nikonを探す」を押します。</li>
+              <li>初めてつなぐ時は、カメラの画面に確認が表示されます。カメラでOKを押します。TetherDropが自動でつなぎ直して接続が完了します。</li>
+            </ol>
+            <p class="list-label">次回から</p>
+            <ul>
+              <li>同じWi-Fiでカメラの接続待機の画面を開くと、TetherDropが自動で見つけて接続します。カメラの画面に確認が出た時は、OKを押してください。</li>
+            </ul>
+            <p class="list-label">確認すること</p>
+            <ul>
+              <li>カメラの接続待機中は「SnapBridgeを起動してください」と表示されますが、SnapBridgeは不要です。iPhoneまたはiPadでSnapBridgeを使っている時は、完全に終了してください。</li>
+              <li>「Nikonを探す」で見つからない時は、iPhoneまたはiPadの「設定」&gt; TetherDrop で「ローカルネットワーク」がオンになっているか、カメラとiPhoneまたはiPadが同じWi-Fi（同じSSID）にいるかを確認してください。</li>
+              <li>ルーターの「プライバシーセパレーター」「APアイソレーション」など、端末どうしの通信を禁止する設定はオフにしてください。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（カメラに直接）</h4>
+            <p class="menu">カメラのメニュー: <strong>スマートフォンと接続 &gt; Wi-Fi接続（アクセスポイントモード）</strong></p>
+            <ol>
+              <li>先にTetherDropを開いておきます。</li>
+              <li>カメラのメニューで「スマートフォンと接続」&gt;「Wi-Fi接続（アクセスポイントモード）」&gt;「Wi-Fi接続を開始」を選びます。SSIDとパスワードが表示されます。メニューの場所は機種によって少し違います。</li>
+              <li>iPhoneまたはiPadの「設定」&gt;「Wi-Fi」で、カメラの画面に表示されたSSIDにつなぎます。「インターネット未接続」と出ても、そのままにします。</li>
+              <li>すぐにTetherDropへ戻ります。自動で接続します。接続されない時は、接続画面の「Nikonに接続」を押します。</li>
+            </ol>
+            <p class="list-label">次回から</p>
+            <ul>
+              <li>同じSSIDにつなぐと、TetherDropが自動で接続します。</li>
+            </ul>
+            <p class="list-label">確認すること</p>
+            <ul>
+              <li>カメラは、iPhoneまたはiPadがWi-Fiに入ってから短い時間しか接続を待ちません。カメラに「接続できませんでした」と出た時は、「Wi-Fi接続を開始」をやり直し、SSIDを選んだらすぐTetherDropへ戻ってください。</li>
+              <li>「Wi-Fi常時有効」の設定がある機種（Z5IIなど）では、ONにすると待ち時間の制限がなくなり安定します。</li>
+              <li>カメラの「USB」の設定が「iPhone」になっていると、カメラのWi-Fiが使えません。「MTP/PTP」にしてください。</li>
+              <li>「パソコンと接続」は、ニコンのWireless Transmitter Utilityとのペアリングが必要なため、iPhoneまたはiPadからは使えません。</li>
+              <li>iPhoneまたはiPadでSnapBridgeを使っている時は、SnapBridgeを完全に終了してください。接続を取り合うことがあります。</li>
+            </ul>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>JPEGのサイズが大きいと、表示までに時間がかかることがあります。画像サイズを小さくすると速くなります。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="maker" id="guide-fujifilm">
+          <summary><span>FUJIFILM</span><small>USB / Wi-Fi（ルーター経由）</small></summary>
+          <div class="guide-section">
+            <h4>対応を確認した機種</h4>
+            <p>GFX 50S（USB・Wi-Fi）、GFX100 II（USB・FTP）</p>
+          </div>
+          <div class="guide-section">
+            <h4>USB</h4>
+            <ol>
+              <li>カメラの接続設定でUSBテザー撮影を選びます。</li>
+              <li>データ転送に対応したUSB-Cケーブルで、iPhoneまたはiPadとつなぎます。自動で接続されます。</li>
+            </ol>
+          </div>
+          <div class="guide-section">
+            <h4>Wi-Fi（ルーター経由）</h4>
+            <p class="menu">カメラのメニュー: <strong>PC撮影モード「ワイヤレス固定」</strong></p>
+            <p>対応を確認した機種: GFX 50S（ファームウェア1.10以上）。</p>
+            <p>GFX100 II にも無線LANのテザー撮影機能がありますが、TetherDropでは動作を確認できていません。</p>
+            <ol>
+              <li>カメラのファームウェアを最新にします。</li>
+              <li>カメラの接続設定でアクセスポイントを選び、iPhoneまたはiPadと同じWi-FiルーターのSSIDにつなぎます。</li>
+              <li>PC撮影モードを「ワイヤレス固定」にして、カメラを接続待機にします。</li>
+              <li>TetherDropの接続画面で「FUJIFILMを探す」を押します。見つかるまで、最長で約1分かかります。</li>
+            </ol>
+            <p class="list-label">次回から</p>
+            <ul>
+              <li>同じWi-Fiでは、TetherDropを開いた時に自動でカメラを探します（最長で約1分）。見つからずに終わった後でカメラの電源を入れた時は、「FUJIFILMを探す」を押してください。</li>
+            </ul>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>最初の動作確認は、JPEGのみの設定で行ってください。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="maker" id="guide-ftp">
+          <summary><span>FTP転送</span><small>カメラのFTP転送機能から受信</small></summary>
+          <div class="guide-section">
+            <h4>設定手順</h4>
+            <ol>
+              <li>接続画面の「FTPテザー」に表示される、接続先・ポート・ユーザー名・パスワードを確認します。</li>
+              <li>カメラのネットワーク設定でFTP転送を選び、その情報を入力します。モードはパッシブにします。</li>
+              <li>カメラ側の接続テストが成功したら、撮影すると自動で転送されます。</li>
+            </ol>
+            <p class="list-label">ヒント</p>
+            <ul>
+              <li>iPhoneまたはiPadとカメラは、同じネットワークにいる必要があります。</li>
+              <li>転送する画像をJPEGのみにすると速くなります。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>対応を確認した機種</h4>
+            <p>Canon EOS R6 / R1、Sony α7 V、Nikon Z9、FUJIFILM GFX100 II</p>
+          </div>
+        </details>
+        <details class="maker" id="guide-troubleshooting">
+          <summary><span>うまくいかない時</span><small>カメラが見つからない・つながらない</small></summary>
+          <div class="guide-section">
+            <h4>Wi-Fiでカメラが見つからない</h4>
+            <p class="list-label">確認すること</p>
+            <ul>
+              <li>iPhoneまたはiPadの「設定」&gt; TetherDrop で、「ローカルネットワーク」がオンになっているか確認してください。オフだと、Wi-Fiのカメラを探せません。</li>
+              <li>カメラとiPhoneまたはiPadが、同じWi-Fi（同じSSID）につながっているか確認してください。</li>
+              <li>ルーターの「プライバシーセパレーター」「APアイソレーション」など、端末どうしの通信を禁止する設定をオフにしてください。</li>
+              <li>カメラの電源を入れ直し、接続待機の画面を開き直してください。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>USBでつながらない</h4>
+            <p class="list-label">確認すること</p>
+            <ul>
+              <li>データ転送に対応したケーブルか確認してください。充電専用のケーブルやハブでは使えません。</li>
+              <li>Lightning端子のiPhoneまたはiPadでは、Apple Lightning - USB 3カメラアダプタと給電が必要です。</li>
+              <li>カメラの画面にパソコンのマークが出たまま1分以上進まない時は、別のメモリーカードで試してください。特定のカードが原因でつながらなかった例があります。</li>
+              <li>iPhoneまたはiPadの「設定」&gt; TetherDrop で、カメラへのアクセスが許可されているか確認してください。</li>
+            </ul>
+          </div>
+          <div class="guide-section">
+            <h4>写真が届かない</h4>
+            <p class="list-label">確認すること</p>
+            <ul>
+              <li>カメラの画質の設定がRAWのみになっていないか確認してください。JPEGまたはRAW+JPEGにしてください。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="release" class="band muted">
+      <div class="wrap readable">
+        <h2>リリースノート</h2>
+        <p class="section-lead">新しいバージョンから順に載せています。最新は3.2.5です。</p>
+        <article class="release" id="v3-2-5">
+          <h3>Version 3.2.5 <small>2026年11月</small></h3>
+          <ul>
+            <li>Live Lookの適用を速くしました。連写で写真が続けて届いても、新しいカットから先に処理し、画面が止まらずに更新されます。撮り続けるほど適用が遅くなる問題も修正しました。</li>
+            <li>「顔を小さく」で、頭が画面の端にかかる写真の端に筋が出る問題を修正しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Live Look is now applied faster. When photos arrive in rapid succession, the newest shot is processed first and the screen keeps updating instead of stalling. Also fixed an issue where Live Look became slower the more photos you shot.</li>
+              <li>Fixed streaks that could appear along the edge of a photo when Slim Face is applied to a head that touches the edge of the frame.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-4">
+          <h3>Version 3.2.4 <small>2026年11月</small></h3>
+          <ul>
+            <li>Live Lookの設定を、新しく作るセッションに引き継げるようになりました。設定 &gt; Live Look &gt;「新しいセッションにLive Look設定を引き継ぐ」をオンにすると、新しいセッションが最後に使ったLive Look（オン／オフ、Look、調整、レタッチ）のまま始まります。初期設定はオフです。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>You can now carry your Live Look settings over to new sessions. Turn on Settings &gt; Live Look &gt; “Carry Live Look Settings to New Sessions” and each new session starts with the Live Look you last used (on/off, Look, adjustments, and retouch). This option is off by default.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-3">
+          <h3>Version 3.2.3 <small>2026年11月</small></h3>
+          <ul>
+            <li>1枚表示で写真をタップして表示を消した時に、時計やWi-Fiなどのステータスバーも消えるようにしました。写真だけを画面いっぱいに見せられます。</li>
+            <li>Canonのカメラで、メモリーカード内の写真が多い時にUSB接続が途中で打ち切られることがあったため、長めに待つようにしました。</li>
+            <li>「Canonに接続（スマートフォン）」で、iPhoneまたはiPadがカメラのWi-Fiにつながっていない時は、すぐにお知らせします。</li>
+            <li>USBカメラが見つからない時の案内と、接続ガイド（Canon / うまくいかない時）を見直しました。</li>
+            <li>接続ログに、接続までにかかった時間を記録するようにしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>In single-photo view, tapping the photo to hide the controls now also hides the status bar (clock, Wi-Fi, battery), so only the photo stays on screen.</li>
+              <li>Canon over USB: the app now waits longer for the camera when the memory cards hold many photos, instead of giving up partway.</li>
+              <li>“Connect to Canon (Smartphone)” now tells you right away when your iPhone or iPad is not joined to the camera’s Wi-Fi.</li>
+              <li>Updated the message shown when no USB camera is found, and the connection guide (Canon / Troubleshooting).</li>
+              <li>Connection logs now record how long connecting took.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-2">
+          <h3>Version 3.2.2 <small>2026年11月</small></h3>
+          <ul>
+            <li>Canon EOS R6 などをカメラ本体のWi-Fi（EOS Utility）でつなぐ時も、「カメラが見つかりました」を表示するようにしました。一度つないだカメラは、次回からカメラの接続履歴で選ぶだけで自動で接続します。</li>
+            <li>Canon EOS R5 Mark II / R1 を「EOS Utilityと接続」でつないだ時に、撮影した写真がカメラのメモリーカードに記録されないことをお知らせするようにしました。カードにも記録できるつなぎ方は、接続ガイドでご確認いただけます。</li>
+            <li>接続ガイドのCanonのページに、カメラに直接つなぐ時の2回目以降の手順を追加しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>When a Canon camera such as the EOS R6 is connected over the camera&#x27;s own Wi-Fi (EOS Utility), TetherDrop now shows &quot;Camera Found.&quot; After the first connection, choosing TetherDrop from the camera&#x27;s connection history reconnects automatically.</li>
+              <li>When an EOS R5 Mark II or R1 is connected with &quot;Connect to EOS Utility,&quot; TetherDrop now tells you that photos are not saved to the camera&#x27;s memory card. The connection guide shows how to connect so the card is recorded as well.</li>
+              <li>The Canon page of the connection guide now includes the steps for reconnecting directly to the camera.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-1">
+          <h3>Version 3.2.1 <small>2026年11月</small></h3>
+          <ul>
+            <li>カードから読み込む画面で、カメラで付けたレーティング（★）を表示し、★で絞り込めるようにしました。★付きの写真だけを選んで読み込め、読み込んだ写真にはその★がそのまま付きます。</li>
+            <li>設定に「接続ログを共有」を追加しました。カメラがつながらない時や接続に時間がかかる時に、USB・Wi-Fi・FTPの接続ログをテキストファイルとして共有できます。写真やパスワードは含まれません。</li>
+            <li>Live Lookのトーンカーブ画面で、プレビュー画像を大きく表示するようにしました。</li>
+            <li>セッション一覧の表紙が、そのセッションで最後に表示していた写真になるようにしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>The card import screen now shows ratings (★) set in the camera and lets you filter by rating. Import only your rated photos, and they keep their stars in TetherDrop.</li>
+              <li>Added &quot;Share Connection Log&quot; in Settings. If a camera won&#x27;t connect or takes a long time, you can share the USB, Wi-Fi, and FTP connection logs as a text file. Photos and passwords are not included.</li>
+              <li>The Live Look tone curve screen now shows a larger preview image.</li>
+              <li>Session covers now show the photo you last viewed in that session.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-0">
+          <h3>Version 3.2.0 <small>2026年10月</small></h3>
+          <p>写真の表示切り替えと、カードからの読み込み機能を追加しました。</p>
+          <ul>
+            <li>設定で「スワイプとピンチで画面を切り替える」をオンにすると、スワイプで1枚表示・グリッド・セッション一覧を切り替えられます。グリッドの写真の上で2本指を広げると、その写真を1枚表示で開けます。初期設定はオフです。</li>
+            <li>カードリーダーのフォルダを「ファイル」で選び、JPEGをサムネイルで確認してセッションへ読み込めるようになりました。複数選択や読み込みの中止にも対応し、カード内の元画像は変更しません。</li>
+            <li>対応するNikon・Canonの接続では、カメラ内のカードから既存のJPEGを選んで読み込めます。利用できる機能は機種や接続モードによって異なります。SonyのPCリモートやFujifilmのテザー撮影モードではカードを参照できません。</li>
+            <li>セッションに同名のファイルがある場合は、追加済みとして読み込みをスキップします。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Added new ways to browse and import photos.</p>
+            <ul>
+              <li>Enable swipe and pinch navigation in Settings. Swipe between single-photo, grid, and session views, or spread two fingers over a grid photo to open it. This option is off by default.</li>
+              <li>Import selected JPEGs from a card reader through the Files folder picker. Preview thumbnails, select multiple photos, and add them to the current session without changing the card.</li>
+              <li>Browse and import existing JPEGs from supported Nikon and Canon camera connections. Availability depends on the camera and connection mode; Sony PC Remote and Fujifilm tethering modes do not expose the card.</li>
+              <li>Photos with filenames already in the session are skipped.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-1-0">
+          <h3>Version 3.1.0 <small>2026年10月</small></h3>
+          <p>外部ストレージへの保存、外部モニター表示、ダブルスロットの受信設定を追加しました。</p>
+          <ul>
+            <li>外部SSDなどのドライブを新しいセッションの保存先に選べるようになりました。ドライブが使えなくなった場合は、端末内の新しいセッションで受信を続けます。Live Lookの生成画像とサムネイルは端末側に保存します。</li>
+            <li>HDMIやAirPlayで接続した外部モニターに写真を全画面表示できます。iPadでは並べて表示と同期ズームにも追従します。</li>
+            <li>カメラからスロット情報を取得できる場合に、受信するカードスロットを選べるようになりました。ダブルスロットのバックアップ記録によるJPEGの重複受信も抑制します。</li>
+            <li>写真がないセッションからも、Live Lookの設定を直接開けるようになりました。</li>
+            <li>USBカードリーダーや外付けドライブがカメラとして認識され、Wi-Fi接続を妨げる問題を修正しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Added external storage, external display support, and dual-slot receiving controls.</p>
+            <ul>
+              <li>Save new sessions and received photos to a folder on an external SSD or drive. If the drive becomes unavailable, receiving continues in a new session on your device. Live Look images and thumbnail caches remain on the device.</li>
+              <li>Show photos full screen on an HDMI or AirPlay display. On iPad, the external display also follows side-by-side comparison and synchronized zoom.</li>
+              <li>Choose which camera card slot to receive from when the camera provides slot information, and reduce duplicate JPEGs from dual-slot backup recording.</li>
+              <li>Open Live Look settings directly from empty sessions.</li>
+              <li>Fixed an issue where USB card readers and external drives could interfere with Wi-Fi camera connections.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-0-0">
+          <h3>Version 3.0.0 <small>2026年10月</small></h3>
+          <p>レタッチ機能とお友達紹介キャンペーンを追加しました。</p>
+          <ul>
+            <li>レタッチ: Live Lookの設定で「肌の補正」と「顔を小さく」を調整できます。写真に写っている顔を自動で検出し、通信なしで端末内だけで処理します。</li>
+            <li>Live Look: 設定画面のプレビューを大きくし、ピンチで拡大できるようにしました。トーンカーブに取り消し・やり直しを追加しました。</li>
+            <li>お友達紹介キャンペーン: 設定の一番上からキャンペーンページを開けます。紹介リンクを共有し、友達がメール認証して参加すると紹介実績に反映されます。新しい5人の有効な紹介登録ごとに、確認・承認後、3か月無料の特典を受け取れます。常設プログラムの参加条件・受取条件はアプリ内でご確認ください。</li>
+            <li>フォルダの複製と写真一覧の縦横比表示切替を追加し、写真共有の操作を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Added Retouch and the Refer a Friend Campaign.</p>
+            <ul>
+              <li>Retouch: adjust Skin Smoothing and Slim Face in the Live Look settings. Faces are detected automatically, and all processing happens on your device with no network connection.</li>
+              <li>Live Look: a larger preview with pinch-to-zoom in the settings screen, and undo/redo in the tone curve editor.</li>
+              <li>Refer a Friend Campaign: open it from the top of Settings. Share your referral link; friends can join after verifying their email. For every five new valid referrals, you can claim a three-month free offer after review and approval. See the app for the ongoing program’s terms and reward eligibility.</li>
+              <li>Added folder duplication and an aspect-ratio display option for the photo grid, and streamlined photo sharing.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-3-1">
+          <h3>Version 2.3.1 <small>2026年10月</small></h3>
+          <p>NikonカメラのUSB接続を改善しました。</p>
+          <ul>
+            <li>USBケーブルをつないだ直後の処理の順番を見直しました。カード内の写真が多い時に、接続されるまで時間がかかることがある問題の改善を図っています。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Improved USB connections with Nikon cameras.</p>
+            <ul>
+              <li>Reordered the steps right after the USB cable is connected, to reduce the wait before the camera connects when the memory cards hold many photos.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-3-0">
+          <h3>Version 2.3.0 <small>2026年10月</small></h3>
+          <p>Nikonカメラとの接続を改善しました。</p>
+          <ul>
+            <li>Wi-Fi（ルーター経由）に対応しました。カメラの「スマートフォンと接続」&gt;「Wi-Fi接続（ステーションモード）」で、カメラとiPhone/iPadを同じWi-Fiルーターにつないで受信できます。接続画面の「Nikonを探す」で接続し、初回はカメラの画面でOKを押します。</li>
+            <li>USBで接続している間も、カメラ本体で再生やメニュー操作ができるようになりました。</li>
+            <li>カメラに直接つなぐWi-Fiで、iPhone/iPadをカメラのWi-Fiにつないだあと、TetherDropに戻るまでの間に接続できないことがある問題を改善しました。</li>
+            <li>同じカメラへ二重に接続して、つながったり切れたりすることがある問題を修正しました。</li>
+            <li>接続ガイドのNikonの説明を、Wi-Fi（ルーター経由）とUSBの内容に合わせて更新しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Improved connections with Nikon cameras.</p>
+            <ul>
+              <li>Added Wi-Fi via router: with the camera&#x27;s &quot;Connect to smart device&quot; &gt; &quot;Wi-Fi connection (station mode)&quot;, the camera and your iPhone/iPad can share the same Wi-Fi router. Tap &quot;Find Nikon&quot; on the connection screen; the first time, confirm with OK on the camera.</li>
+              <li>Playback and menu operation on the camera now keep working while connected over USB.</li>
+              <li>Fixed a case where a direct Wi-Fi connection to the camera could fail between joining the camera&#x27;s Wi-Fi and returning to TetherDrop.</li>
+              <li>Fixed an issue where the same camera could be connected twice, causing the connection to drop and reconnect repeatedly.</li>
+              <li>Updated the Nikon connection guide for Wi-Fi via router and USB.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-2-1">
+          <h3>Version 2.2.1 <small>2026年9月</small></h3>
+          <p>FUJIFILM GFX 50SのWi-Fiテザー撮影を改善しました。</p>
+          <ul>
+            <li>連写後にカメラの電源が切れなくなる問題を修正しました。転送バッファの画像をカメラの順番どおりに受信・解放するようにしています。</li>
+            <li>受信したJPEGを、カメラ内のカードと同じファイル名で保存するようにしました。</li>
+            <li>接続が途切れた場合も、再接続時にカメラに残っていた画像を受信します。</li>
+            <li>Wi-Fi接続の安定性と診断情報を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Improved wireless tethered shooting with the FUJIFILM GFX 50S.</p>
+            <ul>
+              <li>Fixed an issue where the camera could not be powered off after burst shooting. Images in the transfer buffer are now received and released in the camera&#x27;s order.</li>
+              <li>Received JPEGs are now saved with the same file names as on the camera&#x27;s memory card.</li>
+              <li>If the connection drops, images remaining on the camera are received after reconnecting.</li>
+              <li>Improved Wi-Fi connection stability and diagnostics.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-2-0">
+          <h3>Version 2.2.0 <small>2026年9月</small></h3>
+          <p>写真のセレクトと見比べが、さらに便利になりました。</p>
+          <ul>
+            <li>スマートセレクトを追加しました。写真に旗を付けると、複数のセッションからスマートフォルダにまとめて表示できます。</li>
+            <li>スマートフォルダで、写真の評価・カラータグ・共有・保存ができます。Live Lookも各写真の元のセッション設定を反映します。</li>
+            <li>iPadで最大4枚の写真を並べて見比べられるようになりました。ズームと表示位置が同期するので、細部まで比較できます。</li>
+            <li>Live Lookがオンのセッションとオフのセッションの写真を、まとめて共有・保存できるようになりました。</li>
+            <li>レーティングバーのレイアウトを改善しました。</li>
+            <li>外付けキーボードの「p」でスマートセレクト、「c」でiPadの比較表示を切り替えられます。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Selecting and comparing photos is now easier.</p>
+            <ul>
+              <li>Added Smart Select. Flag photos across multiple sessions and view them together in a Smart Folder.</li>
+              <li>Rate, tag, share, and save photos from the Smart Folder. Live Look follows each photo&#x27;s original session settings.</li>
+              <li>Compare up to four photos side by side on iPad. Synchronized zoom and pan let you compare fine details.</li>
+              <li>Share or save photos from sessions with Live Look enabled and disabled together, preserving originals for sessions where Live Look is off.</li>
+              <li>Improved the rating bar layout.</li>
+              <li>Use an external keyboard: press P for Smart Select or C to toggle comparison on iPad.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-1-0">
+          <h3>Version 2.1.0 <small>2026年9月</small></h3>
+          <p>カメラ接続と写真の確認が、よりスムーズになりました。</p>
+          <ul>
+            <li>同じWi-Fiで接続したカメラの自動接続と、切断後の再接続を改善しました。</li>
+            <li>カメラの接続画面を整理し、メーカー別の接続ガイドを更新しました。</li>
+            <li>接続の許可や認証が必要なときの案内を分かりやすくしました。</li>
+            <li>サムネイルと1枚表示の読み込みを高速化しました。</li>
+            <li>写真を切り替えても拡大倍率と表示位置を引き継げるようになりました。</li>
+            <li>英語表示を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <p>Camera connections and photo review are now smoother.</p>
+            <ul>
+              <li>Improved automatic connection to cameras previously used on the same Wi-Fi network, along with reconnection after a disconnect.</li>
+              <li>Simplified the connection screen and updated the camera guides.</li>
+              <li>Added clearer guidance when connection permissions or authentication are needed.</li>
+              <li>Faster thumbnail loading and single-photo viewing.</li>
+              <li>Keep your zoom level and viewing position when switching photos.</li>
+              <li>Improved English localization.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-6">
+          <h3>Version 2.0.6 <small>2026年8月28日</small></h3>
+          <ul>
+            <li>Lightning端子のiPhone / iPadで、USBカメラの接続を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Improved USB camera connections on devices with a Lightning port.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-5">
+          <h3>Version 2.0.5 <small>2026年8月18日</small></h3>
+          <ul>
+            <li>Nikon ZでRAW+JPEGを撮影した時の受信と、USB接続の安定性を改善しました。</li>
+            <li>Live Lookを適用した写真を、写真アプリへ保存できるようになりました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Improved receiving when shooting RAW+JPEG on Nikon Z cameras, and the stability of USB connections.</li>
+              <li>Photos with Live Look applied can now be saved to the Photos app.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-4">
+          <h3>Version 2.0.4 <small>2026年8月14日</small></h3>
+          <ul>
+            <li>NikonとSonyで、RAW+JPEG撮影時のJPEG受信を改善しました。</li>
+            <li>Live Lookの安定性を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Improved JPEG receiving when shooting RAW+JPEG with Nikon and Sony cameras.</li>
+              <li>Improved Live Look stability.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-3">
+          <h3>Version 2.0.3 <small>2026年8月10日</small></h3>
+          <ul>
+            <li>Lookをたくさん保存している時のLive Lookの安定性を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Improved Live Look stability when many looks are saved.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-2">
+          <h3>Version 2.0.2 <small>2026年8月4日</small></h3>
+          <ul>
+            <li>Live Lookを中心に、英語表示を改善しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Improved English text, mainly in Live Look.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-1">
+          <h3>Version 2.0.1 <small>2026年8月3日</small></h3>
+          <ul>
+            <li>Live Lookの案内が重なって表示される問題を修正しました。</li>
+            <li>カメラが同じ写真を2回送ってきた時に、重複して保存しないようにしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Fixed overlapping Live Look guidance.</li>
+              <li>Prevented duplicate saves when a camera sends the same photo twice.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v2-0-0">
+          <h3>Version 2.0.0 <small>2026年8月2日</small></h3>
+          <ul>
+            <li>Live Lookを追加しました。受信したJPEGにLookや調整を適用して表示します。元の写真はそのまま残ります。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Added Live Look, which applies looks and adjustments to received JPEGs while keeping the originals.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v1-0-3">
+          <h3>Version 1.0.3 <small>2026年7月31日</small></h3>
+          <ul>
+            <li>Nikonのカメラに直接つなぐWi-Fiで接続できない問題を修正しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Fixed direct Wi-Fi connections to Nikon cameras.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v1-0-2">
+          <h3>Version 1.0.2 <small>2026年7月29日</small></h3>
+          <ul>
+            <li>購入画面で、年額プランの価格と更新後の価格を分かりやすく表示するようにしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>The purchase screen now shows the annual plan&#x27;s price and renewal price more clearly.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v1-0-1">
+          <h3>Version 1.0.1 <small>2026年7月28日</small></h3>
+          <ul>
+            <li>iPadを横向きにした時のセッション一覧を、3列で表示するようにしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>The session list now uses three columns on iPad in landscape.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v1-0">
+          <h3>Version 1.0 <small>2026年7月28日</small></h3>
+          <ul>
+            <li>最初のバージョンです。USB、Wi-Fi、FTPでのJPEG受信、1枚表示とグリッド、レーティングとカラータグ、AirDropなどでの共有に対応しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Initial release: JPEG receiving over USB, Wi-Fi, and FTP; single-photo and grid views; ratings and color tags; sharing with AirDrop and more.</li>
+            </ul>
+          </details>
+        </article>
       </div>
     </section>
 
@@ -255,24 +983,11 @@
         <p>For questions about these terms or TetherDrop, please use the contact information provided on this support site.</p>
       </div>
     </section>
-
-    <section id="release" class="band muted">
-      <div class="wrap readable">
-        <h2>リリースノート</h2>
-        <h3>Version 1.0</h3>
-        <ul>
-          <li>USB、Wi-Fi (PTP/IP)、FTP受信に対応</li>
-          <li>JPEG専用の高速取り込みと即時表示</li>
-          <li>AirDrop、写真ライブラリ保存、グリッド選択、レーティング、カラータグに対応</li>
-          <li>Canon / Sony / Nikon / Fujifilm GFX向けの接続ガイドを追加</li>
-        </ul>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>TetherDrop Support</p>
+      <p>TetherDrop Support ・ 最終更新 2026年12月9日</p>
     </div>
   </footer>
 </body>

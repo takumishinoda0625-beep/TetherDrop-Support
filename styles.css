@@ -225,3 +225,151 @@ footer p {
     padding: 48px 0;
   }
 }
+
+/* 2026-12: お知らせ、主な機能、メーカー別の接続ガイド、リリースノート */
+
+.lead-links {
+  margin: 18px 0 0;
+}
+
+.lead-links a {
+  color: var(--accent);
+}
+
+.section-lead {
+  max-width: 720px;
+  margin-bottom: 28px;
+  color: var(--muted-text);
+}
+
+.muted .section-lead {
+  color: var(--muted-text-dark);
+}
+
+.after-grid {
+  margin: 22px 0 0;
+}
+
+.notice {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 22px;
+}
+
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+.notice a,
+.panel a,
+.readable a,
+.guide-section a,
+.two-column a {
+  color: var(--accent);
+}
+
+.muted a {
+  color: #0b63a8;
+}
+
+h3.sub {
+  margin: 44px 0 16px;
+  font-size: 1.3rem;
+}
+
+details.maker {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+details.maker + details.maker {
+  margin-top: 12px;
+}
+
+details.maker > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding: 18px 22px;
+  cursor: pointer;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+details.maker > summary small {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.guide-section {
+  padding: 20px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-section h4 {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+}
+
+.guide-section p {
+  margin-bottom: 10px;
+  color: var(--muted-text);
+}
+
+.guide-section .menu {
+  color: var(--text);
+}
+
+.guide-section ol {
+  margin: 0 0 4px;
+  padding-left: 1.4rem;
+}
+
+.guide-section ol li + li {
+  margin-top: 8px;
+}
+
+.guide-section .list-label {
+  margin: 16px 0 6px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.guide-section ul li {
+  color: var(--muted-text);
+}
+
+.release {
+  margin-top: 16px;
+}
+
+.release h3 small {
+  margin-left: 8px;
+  color: var(--muted-text-dark);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.release p {
+  margin-bottom: 8px;
+}
+
+details.en {
+  margin-top: 14px;
+}
+
+details.en > summary {
+  cursor: pointer;
+  color: var(--muted-text-dark);
+  font-size: 0.9rem;
+}
+
+details.en[open] > summary {
+  margin-bottom: 8px;
+}
