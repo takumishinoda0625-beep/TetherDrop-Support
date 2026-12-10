@@ -35,10 +35,10 @@
       <div class="wrap readable">
         <h2>お知らせ</h2>
         <div class="notice">
-          <p class="small">2026年12月9日</p>
-          <h3>Canonのカメラ本体のWi-Fiでつながらない問題について</h3>
-          <p>バージョン3.2.5以前では、Canonのカメラを「カメラ本体のWi-Fi」（EOS Utility接続のカメラアクセスポイントモード、スマートフォン接続）でつなごうとすると、カメラの画面に確認が表示されず、つながりません。</p>
-          <p>原因はアプリ側にあり、次のアップデート（3.2.6）で修正します。それまでは、Wi-Fiルーター経由の「EOS Utilityと接続」か、USBでお使いください。手順は<a href="#guide-canon">接続ガイドのCanon</a>にあります。</p>
+          <p class="small">2026年12月11日</p>
+          <h3>Canonのカメラ本体のWi-Fiでつながらない問題を修正しました</h3>
+          <p>バージョン3.2.5以前では、Canonのカメラを「カメラ本体のWi-Fi」（EOS Utility接続のカメラアクセスポイントモード、スマートフォン接続）でつなごうとすると、カメラの画面に確認が表示されず、つながりませんでした。</p>
+          <p>バージョン3.2.6で修正しました。App Storeでアップデートしてからお使いください。手順は<a href="#guide-canon">接続ガイドのCanon</a>にあります。</p>
         </div>
       </div>
     </section>
@@ -422,7 +422,49 @@
     <section id="release" class="band muted">
       <div class="wrap readable">
         <h2>リリースノート</h2>
-        <p class="section-lead">新しいバージョンから順に載せています。最新は3.2.5です。</p>
+        <p class="section-lead">新しいバージョンから順に載せています。3.2.7はApp Storeの審査が済み次第、公開されます（2026年12月11日時点）。それまでの最新は3.2.6です。</p>
+        <article class="release" id="v3-2-7">
+          <h3>Version 3.2.7 <small>2026年12月</small></h3>
+          <ul>
+            <li>Live Lookで撮影した写真を共有する時の「準備中」の待ち時間をなくしました。Lookができあがっている写真は、共有ボタンを押すとすぐ共有画面が開きます。</li>
+            <li>1枚表示のフィルムストリップの大きさを変えられるようになりました。上端のつまみを上下にドラッグします（ダブルタップで元の大きさに戻ります）。</li>
+            <li>「設定」でカメラのWi-Fiを選んでいる間に自動接続が始まり、TetherDropに戻った時に接続エラーになることがある問題を修正しました。</li>
+            <li>「顔を小さく」で、顔の横に手で持った物（商品など）が歪まないようにしました。</li>
+            <li>接続ログに、写真1枚ごとの転送時間と速度を記録するようにしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Removed the &quot;preparing&quot; wait when sharing photos shot with Live Look. If the Look is already rendered, the share sheet now opens right away.</li>
+              <li>You can now resize the filmstrip in single photo view. Drag the handle at its top edge up or down (double-tap to reset).</li>
+              <li>Fixed an issue where an automatic connection could start while you were choosing the camera&#x27;s Wi-Fi in Settings, causing a connection error when you returned to TetherDrop.</li>
+              <li>Slim Face no longer distorts objects held in your hand next to the face, such as a product.</li>
+              <li>The connection log now records the transfer time and speed for each photo.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-6">
+          <h3>Version 3.2.6 <small>2026年12月</small></h3>
+          <ul>
+            <li>Canonのカメラ本体のWi-Fi（EOS Utility接続のカメラアクセスポイントモード、スマートフォン接続）でつながらない問題を修正しました。</li>
+            <li>Canon EOS R5 Mark IIを「EOS Utilityと接続」でつないだ時も、撮影した写真（RAWとJPEG）がカメラのメモリーカードに記録されるようになりました。受信した写真の名前もカメラと同じになります。</li>
+            <li>Canonで2枚のカードに同時記録している時、同じJPEGを2回受信していたのを1回にしました。受信が速くなります。</li>
+            <li>Canon EOS R6 Mark IIなどのUSB接続で、撮影から受信までの時間を短くしました。</li>
+            <li>CanonのUSB接続で、カード内の写真が多くつながるまで時間がかかる間、理由と経過時間を表示します。</li>
+            <li>Canonの接続ガイドを、実際のカメラのメニューに合わせて書き直しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Fixed an issue where Canon cameras could not connect over the camera&#x27;s own Wi-Fi (EOS Utility connection in camera access point mode, and smartphone connection).</li>
+              <li>When a Canon EOS R5 Mark II is connected with &quot;Connect to EOS Utility&quot;, photos (RAW and JPEG) are now also recorded to the camera&#x27;s memory card. Received photos also keep the camera&#x27;s file names.</li>
+              <li>When a Canon camera records to two cards at once, the same JPEG is now received once instead of twice, so photos arrive faster.</li>
+              <li>Shortened the time from shooting to receiving over USB on the Canon EOS R6 Mark II and similar models.</li>
+              <li>With Canon over USB, while the connection takes time because there are many photos on the card, the app now shows the reason and the elapsed time.</li>
+              <li>Rewrote the Canon connection guide to match the actual camera menus.</li>
+            </ul>
+          </details>
+        </article>
         <article class="release" id="v3-2-5">
           <h3>Version 3.2.5 <small>2026年11月</small></h3>
           <ul>
@@ -987,7 +1029,7 @@
 
   <footer>
     <div class="wrap">
-      <p>TetherDrop Support ・ 最終更新 2026年12月9日</p>
+      <p>TetherDrop Support ・ 最終更新 2026年12月11日</p>
     </div>
   </footer>
 </body>
