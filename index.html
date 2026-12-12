@@ -422,7 +422,55 @@
     <section id="release" class="band muted">
       <div class="wrap readable">
         <h2>リリースノート</h2>
-        <p class="section-lead">新しいバージョンから順に載せています。3.2.7はApp Storeの審査が済み次第、公開されます（2026年12月11日時点）。それまでの最新は3.2.6です。</p>
+        <p class="section-lead">新しいバージョンから順に載せています。3.3.0はApp Storeの審査が済み次第、公開されます（2026年12月13日時点）。それまでの最新は3.2.8です。</p>
+        <article class="release" id="v3-3-0">
+          <h3>Version 3.3.0 <small>2026年12月</small></h3>
+          <ul>
+            <li>「ポケットモード」を追加しました（これまでの「撮影ロック」に代わる機能です）。カメラをWi-FiでつないだままiPhoneをポケットに入れて撮影できます。画面を黒くして明るさを下げ、誤タップを防ぎます。解除は、画面に触ってからつまみをスワイプします。</li>
+            <li>カメラの接続と切断を、音でも知らせる設定を追加しました（「設定」&gt;「音での通知」。初期設定はオフです）。</li>
+            <li>Sonyのカメラに直接Wi-Fiでつなぐ時の、2回目以降の接続を早くしました。</li>
+            <li>Canon: アプリを入れ直しても、カメラに登録済みの接続先でそのままつながるようにしました。</li>
+            <li>Canon（EOS Utility接続）: カメラに新しく登録した直後に、写真が届かないことがある問題に対応しました。</li>
+            <li>Canonのダブルスロットのカメラ（EOS R5 Mark IIなど）をUSBでつないだ時に、「JPEGがない」という案内が誤って出ることがある問題を修正しました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Added Pocket Mode (it replaces Shooting Lock). Keep shooting with your iPhone in your pocket while the camera stays connected over Wi-Fi. The screen goes black and dims, and accidental taps are ignored. To exit, touch the screen and swipe the slider.</li>
+              <li>Added an option to play a sound when a camera connects or disconnects (Settings &gt; Sound Alerts; off by default).</li>
+              <li>Faster reconnection when joining a Sony camera&#x27;s own Wi-Fi directly.</li>
+              <li>Canon: After reinstalling the app, you can keep using the connection already registered on the camera.</li>
+              <li>Canon (EOS Utility connection): Addressed an issue where photos might not arrive right after registering the app on the camera.</li>
+              <li>Fixed a false &quot;no JPEG&quot; notice that could appear with dual-slot Canon cameras (such as the EOS R5 Mark II) over USB.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-2-8">
+          <h3>Version 3.2.8 <small>2026年12月</small></h3>
+          <ul>
+            <li>セッションのフォルダを並べ替えられるようになりました。フォルダを長押しして「フォルダを並べ替え」を選びます。</li>
+            <li>フォルダを複製した時の名前を「元の名前 (2)」「(3)」…に変更しました。複製を重ねても名前が長くなりません。</li>
+            <li>Live Lookがオフのセッションが受信先になった時に、お知らせを表示するようにしました。</li>
+            <li>グリッドで、Lookを表示している写真すべてに「LOOK」のバッジが付くようになりました。</li>
+            <li>Live Lookがオンのセッションを開いた時、Lookの画像が無い写真を自動で作るようにしました。</li>
+            <li>「新しいセッションにLive Look設定を引き継ぐ」を、「設定」からLive Lookのウィンドウと設定画面に移動しました。</li>
+            <li>「顔を小さく」の初期値を0にしました。</li>
+            <li>接続ログがアプリを終了しても残るようになりました。「接続ログを共有」で、前の接続の記録も送れます。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>You can now reorder session folders. Touch and hold a folder and choose Reorder Folders.</li>
+              <li>Duplicated folders are now named &quot;Name (2)&quot;, &quot;Name (3)&quot; and so on, so names no longer get longer with each copy.</li>
+              <li>A notice now appears when the capture destination changes to a session where Live Look is off.</li>
+              <li>In the grid, every photo shown with its Look now has the LOOK badge.</li>
+              <li>When you open a session with Live Look on, photos that have no Look image are now rendered automatically.</li>
+              <li>&quot;Carry Live Look Settings to New Sessions&quot; has moved from Settings to the Live Look panel and the Live Look settings screen.</li>
+              <li>The default amount of Slim Face is now 0.</li>
+              <li>The connection log is now kept after the app quits, and Share Connection Log also includes earlier connections.</li>
+            </ul>
+          </details>
+        </article>
         <article class="release" id="v3-2-7">
           <h3>Version 3.2.7 <small>2026年12月</small></h3>
           <ul>
@@ -1029,7 +1077,7 @@
 
   <footer>
     <div class="wrap">
-      <p>TetherDrop Support ・ 最終更新 2026年12月11日</p>
+      <p>TetherDrop Support ・ 最終更新 2026年12月13日</p>
     </div>
   </footer>
 </body>
