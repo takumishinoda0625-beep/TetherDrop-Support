@@ -924,15 +924,15 @@
     <section id="privacy" class="band">
       <div class="wrap readable">
         <h2>プライバシーポリシー</h2>
-        <p class="small">最終更新日: 2026年12月13日</p>
-        <p>TetherDropは、カメラから受信したJPEGを端末内のアプリ用Documents領域に保存します。ユーザーが共有、写真ライブラリ保存、AirDropなどの操作を行わない限り、写真を外部サービスへ送信しません。</p>
+        <p class="small">最終更新日: 2026年12月18日</p>
+        <p>TetherDropは、カメラから受信したJPEGを端末内のアプリ用Documents領域に保存します。ユーザーが共有、写真ライブラリ保存、AirDropなどの操作を行うか、下記のDropbox連携を自分でオンにしない限り、写真を外部サービスへ送信しません。開発者のサーバーへ写真が送られることはありません。</p>
 
         <h3>収集しない情報</h3>
         <ul>
           <li>分析用トラッキングデータ</li>
           <li>広告識別子</li>
           <li>位置情報</li>
-          <li>写真や診断ログの自動アップロード</li>
+          <li>開発者への写真や診断ログの送信</li>
         </ul>
 
         <h3>端末内に保存される情報</h3>
@@ -951,6 +951,11 @@
           <li>位置情報: 「カメラのWi-Fi」の機能で、いまつないでいるWi-Fiの名前を読み取るためだけに使用します。位置そのものは取得・保存・送信しません。</li>
         </ul>
 
+        <h3>Dropbox連携（任意）</h3>
+        <p>設定でDropboxに接続した場合に限り、TetherDropはカメラから受信した写真（Live LookのセッションではLookを適用した画像）を、ユーザー自身のDropboxアカウントへアップロードします。「このセッションの写真をアップロード」を選んだ場合は、そのセッションに入っている写真をまとめて送ります。アップロード先はDropboxの「アプリ」&gt;「TetherDrop」フォルダの中で、セッション名のフォルダとファイル名、受信時刻も一緒に送られます。TetherDropが読み書きできるのはこのフォルダの中だけです。</p>
+        <p>接続にはDropboxのサインイン画面を使い、TetherDropがDropboxのパスワードを受け取ることはありません。接続を保つための認証情報は端末のキーチェーンに保存し、設定に表示するためにDropboxのアカウント名とメールアドレスを端末内に保存します。これらが開発者へ送られることはなく、開発者がユーザーのDropboxの中身を見ることはできません。</p>
+        <p>セッションの共有リンク（QRコード）を作ると、そのリンクを知っている人はそのセッションのフォルダを見られます。リンクはアプリの「共有リンクを止める」またはDropboxから止められます。接続は設定の「Dropboxとの接続を解除」でいつでも解除できます（Dropboxにアップロード済みの写真は残ります。削除はDropboxで行ってください）。Dropboxに送られたデータには<a href="https://www.dropbox.com/privacy">Dropboxのプライバシーポリシー</a>が適用されます。</p>
+
         <h3>第三者提供</h3>
         <p>開発者は、TetherDrop内の写真、診断ログ、ローカル設定を第三者へ販売または共有しません。ユーザーが自分でAirDrop、共有シート、写真ライブラリ保存を選んだ場合は、選択した共有先のポリシーが適用されます。</p>
 
@@ -966,15 +971,15 @@
         <hr>
 
         <h2>Privacy Policy</h2>
-        <p class="small">Last updated: December 13, 2026</p>
-        <p>TetherDrop saves JPEG files received from cameras into the app's Documents area on the device. Photos are not sent to external services unless the user explicitly shares them, saves them to Photos, or uses AirDrop or another system share destination.</p>
+        <p class="small">Last updated: December 18, 2026</p>
+        <p>TetherDrop saves JPEG files received from cameras into the app's Documents area on the device. Photos are not sent to external services unless the user explicitly shares them, saves them to Photos, uses AirDrop or another system share destination, or turns on the Dropbox connection described below. Photos are never sent to the developer's servers.</p>
 
         <h3>Information We Do Not Collect</h3>
         <ul>
           <li>Analytics or tracking data</li>
           <li>Advertising identifiers</li>
           <li>Location data</li>
-          <li>Automatic uploads of photos or diagnostic logs</li>
+          <li>Photos or diagnostic logs sent to the developer</li>
         </ul>
 
         <h3>Information Stored on the Device</h3>
@@ -992,6 +997,11 @@
           <li>Camera-related access: used to import images from connected USB cameras.</li>
           <li>Location: used only by the Camera Wi-Fi feature to read the name of the Wi-Fi network you are connected to. The location itself is not obtained, stored, or sent.</li>
         </ul>
+
+        <h3>Optional Dropbox Connection</h3>
+        <p>Only if you connect Dropbox in Settings, TetherDrop uploads photos received from the camera (the Look-applied image for sessions using Live Look) to your own Dropbox account. If you choose "Upload This Session's Photos", the photos in that session are uploaded together. Uploads go inside Apps &gt; TetherDrop in your Dropbox, together with the session folder name, file names, and the time each photo was received. TetherDrop can read and write only inside that folder.</p>
+        <p>You connect through Dropbox's own sign-in screen, and TetherDrop never receives your Dropbox password. The credentials that keep the connection are stored in the device Keychain, and your Dropbox account name and email address are stored on the device to show them in Settings. None of this is sent to the developer, and the developer cannot see the contents of your Dropbox.</p>
+        <p>If you create a shared link (QR code) for a session, anyone who has the link can view that session's folder. You can turn the link off in the app ("Turn Off Shared Link") or in Dropbox. You can disconnect at any time with "Disconnect Dropbox" in Settings (photos already uploaded stay in Dropbox; delete them in Dropbox). Data sent to Dropbox is subject to the <a href="https://www.dropbox.com/privacy">Dropbox Privacy Policy</a>.</p>
 
         <h3>Third Parties</h3>
         <p>The developer does not sell or share photos, diagnostic logs, or local settings stored by TetherDrop. If the user chooses AirDrop, the system share sheet, or saves to Photos, the selected destination's policy applies.</p>
