@@ -422,7 +422,55 @@
     <section id="release" class="band muted">
       <div class="wrap readable">
         <h2>リリースノート</h2>
-        <p class="section-lead">新しいバージョンから順に載せています。3.3.0はApp Storeの審査が済み次第、公開されます（2026年12月13日時点）。それまでの最新は3.2.8です。</p>
+        <p class="section-lead">新しいバージョンから順に載せています。4.0.1はApp Storeの審査が済み次第、公開されます（2026年12月19日時点）。それまでの最新は4.0.0です。</p>
+        <article class="release" id="v4-0-1">
+          <h3>Version 4.0.1 <small>2026年12月</small></h3>
+          <ul>
+            <li>Dropboxでフォルダの名前を変えたり、移動したりしても、同じフォルダへアップロードし続けるようにしました（これまでは、元の名前のフォルダがもう一度作られていました）。</li>
+            <li>アプリでセッションの名前を変えると、Dropboxのフォルダ名も同じ名前に変わるようにしました。</li>
+            <li>Dropboxでフォルダを削除した場合は、新しいフォルダと共有リンクを作り直します。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Dropbox: uploads now keep going to the same folder even if you rename or move it in Dropbox (previously a folder with the original name was created again).</li>
+              <li>Dropbox: renaming a session in the app now renames its Dropbox folder to match.</li>
+              <li>Dropbox: if you delete a session&#x27;s folder in Dropbox, a new folder and shared link are created.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v4-0-0">
+          <h3>Version 4.0.0 <small>2026年12月</small></h3>
+          <ul>
+            <li>Dropboxに対応しました。設定からDropboxに接続すると、カメラから届いた写真を撮った順にDropboxへアップロードします。セッションごとにフォルダができ、Live LookのセッションはLookの画像を送ります。</li>
+            <li>セッションの共有リンクをQRコードで表示できます。その場で読み取ってもらえば、撮った写真が増えていくのを見てもらえます。</li>
+            <li>いまある写真をセッションごとまとめてアップロードすることもできます。ほかのアプリに切り替えている間や、画面をロックしている間も送り続けます。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Dropbox support. Connect to Dropbox in Settings and photos received from the camera are uploaded in the order they were shot. A folder is created for each session, and sessions using Live Look upload the Look image.</li>
+              <li>Show a QR code for a session&#x27;s shared link, so others can scan it on the spot and watch new shots appear.</li>
+              <li>You can also upload a whole existing session at once. Uploads continue while the app is in the background.</li>
+            </ul>
+          </details>
+        </article>
+        <article class="release" id="v3-4-0">
+          <h3>Version 3.4.0 <small>2026年12月</small></h3>
+          <ul>
+            <li>Sony: Wi-Fiの接続が切れていた間に撮った写真を、つなぎ直した後にカメラのカードから自動で取り込むようにしました（カメラがカードにJPEGを記録している場合。α1で確認しています）。取り込んだ写真は、撮った順の位置に入ります。</li>
+            <li>カメラに直接Wi-Fiでつないでいる時に接続が切れた場合の表示を見直しました。カメラのWi-Fiにつながったままの時は自動でつなぎ直し、カメラのWi-Fiから外れた時はそのことを案内します。</li>
+            <li>USBの接続が切れた時の案内を短くしました。</li>
+          </ul>
+          <details class="en">
+            <summary>English</summary>
+            <ul>
+              <li>Sony: Photos taken while the Wi-Fi connection was lost are now added automatically from the camera&#x27;s memory card after reconnecting (when the camera records JPEGs to the card; verified with the α1). They are placed in shooting order.</li>
+              <li>Improved what you see when a direct camera Wi-Fi connection drops: the app reconnects automatically while your device is still on the camera&#x27;s Wi-Fi, and tells you when it has left the camera&#x27;s Wi-Fi.</li>
+              <li>Shortened the notice shown when a USB connection ends.</li>
+            </ul>
+          </details>
+        </article>
         <article class="release" id="v3-3-0">
           <h3>Version 3.3.0 <small>2026年12月</small></h3>
           <ul>
@@ -1091,7 +1139,7 @@
 
   <footer>
     <div class="wrap">
-      <p>TetherDrop Support ・ 最終更新 2026年12月13日</p>
+      <p>TetherDrop Support ・ 最終更新 2026年12月19日</p>
     </div>
   </footer>
 </body>
